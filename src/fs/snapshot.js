@@ -28,11 +28,12 @@ const snapshot = async () => {
 
   for (const file of files) {
     const absolutePath = path.resolve(file.parentPath, file.name);
+
     const isFile = file.isFile();
 
     const entry = {
       path: path.relative(workspacePath, absolutePath),
-      type: file.isFile() ? "file" : "directory",
+      type: isFile ? "file" : "directory",
     };
 
     if (isFile) {
