@@ -31,7 +31,7 @@ const interactive = () => {
 
   rl.on("close", () => {
     console.log("Goodbye!");
-    process.exit(0);
+    process.exit();
   });
 
   rl.on("SIGINT", () => {
