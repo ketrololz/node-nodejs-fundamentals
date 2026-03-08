@@ -13,7 +13,7 @@ const progress = () => {
   const colorArgIndex = process.argv.indexOf("--color");
   const color = hexToAnsi(process.argv[colorArgIndex + 1]?.trim()) || "";
 
-  let loadingProgress = 0;
+  let loadingStep = 0;
 
   const loaderLine = " ".repeat(length);
 
@@ -21,11 +21,11 @@ const progress = () => {
 
   process.stdout.write(`[${loaderLine}] ${0}%`);
 
-  let intervalId = setInterval(() => {
-    loadingProgress++;
+  setInterval(() => {
+    loadingStep++;
 
     const percentage = Math.min(
-      Math.floor((loadingProgress / (duration / interval)) * 100),
+      Math.floor((loadingStep / (duration / interval)) * 100),
       100,
     );
 
@@ -34,8 +34,9 @@ const progress = () => {
 
     process.stdout.write(`\r[${color}${loader}\x1b[0m] ${percentage}%`);
 
-    if (process.uptime() >= duration / 1000) {
+    if (loadingStep >= duration / interval) {
       console.log("\nDone!");
+      console.log("time", process.uptime());
       process.exit(0);
     }
   }, interval);
